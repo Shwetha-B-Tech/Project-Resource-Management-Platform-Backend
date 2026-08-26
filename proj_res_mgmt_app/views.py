@@ -35,6 +35,10 @@ class UsersViewSet(viewsets.ModelViewSet):
     def login_user(self, request):
         return (UserLoginApis.login_user(self, request))
 
+    @action(methods=['get'], detail=False, permission_classes=[permissions.IsAuthenticated])
+    def get_team_members(self, request):
+        return UserApis.get_team_members(self, request)
+
 class ProjectsViewset(viewsets.ModelViewSet):
     serializer_class = ProjectsSerializer
     queryset = Projects.objects.all()
